@@ -103,7 +103,7 @@ $calendar-date-padding: .1rem 0 !default
 =datepicker-nav
 	.datepicker-nav
 		background: $calendar-selection-background-color
-		color: findColorInvert($calendar-selection-background-color)
+		color: var(--bulma-primary-invert)
 		display: flex
 		align-items: center
 		justify-content: space-between
@@ -116,7 +116,7 @@ $calendar-date-padding: .1rem 0 !default
 		.datepicker-nav-year
 			text-decoration: none
 			font-size: $size-6
-			color: findColorInvert($primary)
+			color: var(--bulma-primary-invert)
 			&:hover
 				cursor: pointer
 		.datepicker-nav-month
@@ -161,7 +161,7 @@ $calendar-date-padding: .1rem 0 !default
 				justify-content: space-around
 				padding: $calendar-selection-padding
 				background: $calendar-days-background-color
-				color: findColorInvert($calendar-days-background-color)
+				color: var(--bulma-text)
 				font-size: $size-7
 				.datepicker-date
 					background: $calendar-days-background-color !important
@@ -209,20 +209,20 @@ $calendar-date-padding: .1rem 0 !default
 							&:focus
 								background: $calendar-date-hover-background-color
 								border-color: $calendar-date-hover-background-color
-								color: findColorInvert($calendar-date-hover-background-color)
+								color: var(--bulma-text)
 								text-decoration: none
 							&.is-active
 								background: $primary
 								border-color: $primary
 								border-radius: 25091983px
-								color: findColorInvert($primary)
+								color: var(--bulma-primary-invert)
 								&.is-today
-									border-color: findColorInvert($primary) !important
-									color: findColorInvert($primary) !important
+									border-color: var(--bulma-primary-invert) !important
+									color: var(--bulma-primary-invert) !important
 							&:hover
 								background: $calendar-date-hover-background-color
 								border: $calendar-date-hover-border
-								color: findColorInvert( $calendar-date-hover-background-color )
+								color: var(--bulma-text)
 								text-decoration: none
 						&.is-current-month
 							background: transparent
@@ -242,7 +242,7 @@ $calendar-date-padding: .1rem 0 !default
 							&.datepicker-range-start,
 							&.datepicker-range-end
 								.date-item
-									background: findColorInvert($primary)
+									background: var(--bulma-primary-invert)
 									border: .1rem solid $primary
 									color: $primary
 									box-shadow: 0 .2rem .2rem rgba(10,10,10,.1)
@@ -254,10 +254,10 @@ $calendar-date-padding: .1rem 0 !default
 								border-bottom-right-radius: 25091983px
 							.date-item
 								background-color: $primary
-								color: findColorInvert($primary)
+								color: var(--bulma-primary-invert)
 								&.is-today
-									border-color: findColorInvert($primary) !important
-									color: findColorInvert($primary) !important
+									border-color: var(--bulma-primary-invert) !important
+									color: var(--bulma-primary-invert) !important
 		.datepicker-months,
 		.datepicker-years
 			display: none
@@ -281,12 +281,12 @@ $calendar-date-padding: .1rem 0 !default
 				&.is-active
 					background: $primary
 					border-color: $primary
-					color: findColorInvert( $primary )
+					color: var(--bulma-primary-invert)
 				&:hover
 					cursor: pointer
 					background: $calendar-date-hover-background-color
 					border: $calendar-date-hover-border
-					color: findColorInvert( $calendar-date-hover-background-color )
+					color: var(--bulma-text)
 
 =datetimepicker-footer
 	.datetimepicker-footer
@@ -381,11 +381,9 @@ $calendar-date-padding: .1rem 0 !default
 			vertical-align: baseline
 			white-space: nowrap
 			@each $name, $pair in $colors
-				$color: nth($pair, 1)
-				$color-invert: nth($pair, 2)
 				&.is-#{$name}
-					background-color: $color
-					color: $color-invert
+					background-color: var(--bulma-#{$name})
+					color: var(--bulma-#{$name}-invert)
 
 .datetimepicker
 	transition: width .8s cubic-bezier(1,-.55,.2,1.37),opacity .2s ease,visibility .2s ease,margin .2s ease
@@ -396,85 +394,81 @@ $calendar-date-padding: .1rem 0 !default
 	+timepicker
 
 	@each $name, $pair in $colors
-		$color: nth($pair, 1)
-		$color-invert: nth($pair, 2)
 		&.is-#{$name}
 			.datetimepicker-header
 				.datetimepicker-selection-day
-					color: $color
+					color: var(--bulma-#{$name})
 			.datepicker-nav
-				background: $color
-				color: $color-invert
+				background: var(--bulma-#{$name})
+				color: var(--bulma-#{$name}-invert)
 			.datepicker-body
 				.datepicker-dates
 					.datepicker-days
 						.datepicker-date
 							.date-item
 								&.is-active
-									background: $color
-									border-color: $color
+									background: var(--bulma-#{$name})
+									border-color: var(--bulma-#{$name})
 								&.is-today
-									border-color: $color
-									color: $color
+									border-color: var(--bulma-#{$name})
+									color: var(--bulma-#{$name})
 								&:hover
-									border-color: $color
+									border-color: var(--bulma-#{$name})
 							&.datepicker-range
-								background: $color
+								background: var(--bulma-#{$name})
 								&:before,
 								&::before
-									background: $color
+									background: var(--bulma-#{$name})
 								.date-item
-									background-color: $color
-									color: $color-invert
+									background-color: var(--bulma-#{$name})
+									color: var(--bulma-#{$name}-invert)
 									&.is-today
-										border-color: $color-invert !important
-										color: $color-invert !important
+										border-color: var(--bulma-#{$name}-invert) !important
+										color: var(--bulma-#{$name}-invert) !important
 								&.datepicker-range-start,
 								&.datepicker-range-end
 									.date-item
-										background: $color-invert
-										border-color: $color
-										color: $color
+										background: var(--bulma-#{$name}-invert)
+										border-color: var(--bulma-#{$name})
+										color: var(--bulma-#{$name})
 	@each $name, $value in $shades
-		$color: $value
-		$color-invert: findColorInvert($color)
 		&.is-#{$name}
 			.datetimepicker-header
 				.datetimepicker-selection-day
-					color: $color
+					color: var(--bulma-#{$name})
 			.datepicker-nav
-				background: $color
-				color: $color-invert
+				background: var(--bulma-#{$name})
+				color: var(--bulma-#{$name}-invert)
 			.datepicker-body
 				.datepicker-dates
 					.datepicker-days
 						.datepicker-date
 							.date-item
 								&.is-active
-									background: $color
-									border-color: $color
+									background: var(--bulma-#{$name})
+									border-color: var(--bulma-#{$name})
 								&.is-today
-									border-color: $color
-									color: $color
+									border-color: var(--bulma-#{$name})
+									color: var(--bulma-#{$name})
 								&:hover
-									border-color: $color
+									border-color: var(--bulma-#{$name})
 							&.datepicker-range
-								background: $color
+								background: var(--bulma-#{$name})
 								&:before,
 								&::before
-									background: $color
+									background: var(--bulma-#{$name})
 								.date-item
-									background-color: $color
-									color: $color-invert
+									background-color: var(--bulma-#{$name})
+									color: var(--bulma-#{$name}-invert)
 									&.is-today
-										border-color: $color-invert !important
-										color: $color-invert !important
+										border-color: var(--bulma-#{$name}-invert) !important
+										color: var(--bulma-#{$name}-invert) !important
 								&.datepicker-range-start,
 								&.datepicker-range-end
 									.date-item
-										background: $color-invert
-										border-color: $color
-										color: $color
+										background: var(--bulma-#{$name}-invert)
+										border-color: var(--bulma-#{$name})
+										color: var(--bulma-#{$name})
 
 .datetimepicker-dummy
 	position: relative
@@ -535,23 +529,19 @@ $calendar-date-padding: .1rem 0 !default
 
 .datetimepicker-dummy
 	@each $name, $pair in $colors
-		$color: nth($pair, 1)
-		$color-invert: findColorInvert($color)
 		&.is-#{$name}
 			&:before,
 			&::before
-				background-color: $color
+				background-color: var(--bulma-#{$name})
 			.datetimepicker-clear-button
-				color: $color
+				color: var(--bulma-#{$name})
 	@each $name, $value in $shades
-		$color: $value
-		$color-invert: findColorInvert($color)
 		&.is-#{$name}
 			&:before,
 			&::before
-				background-color: $color
+				background-color: var(--bulma-#{$name})
 			.datetimepicker-clear-button
-				color: $color
+				color: var(--bulma-#{$name})
 
 .modal
 	.datetimepicker
